@@ -11,7 +11,7 @@ import { ortArt } from './ort.js';
 
 const LUECKE = 16;   // Platz für die Zahl zwischen Spielern und Trainern
 
-// Mobile Fassung der Trainings: je Training ein Ballturm (senkrecht), links das erste, rechts das neueste.
+// Trainings: je Training ein Ballturm (senkrecht), links das erste, rechts das neueste Training.
 // Spieler unten, darüber die Zahl, darüber die Trainer (blass). Ferien und Regen als freie, graue Spalten.
 export function AbendeSenkrecht({ daten, breite, tooltipText }) {
   const { ref, tip, zeigen, weg } = useZeiger();
@@ -23,13 +23,14 @@ export function AbendeSenkrecht({ daten, breite, tooltipText }) {
   const hoechste = d3.max(zeiten, t => t.spieler + t.gaeste);
   const grund = hoechste * schritt + 24 + LUECKE;
   const hoehe = grund + 64;
+  const schmal = breite < 460;
 
   return (
     <div className="buehne" ref={ref}>
       <svg width={breite} height={hoehe} role="img"
         aria-label="Teilnehmende je Training als Ballturm, Ferien und ausgefallene Trainings als freie Spalten">
-        <FerienBaender lay={lay} y0={0} y1={hoehe} iconY={grund - 26} klein />
-        {lay.regen.map(g => <Regen key={g.von} x={g.x} y={grund - 26} skala={0.8} />)}
+        <FerienBaender lay={lay} y0={0} y1={hoehe} iconY={grund - 26} iconSkala={schmal ? 0.65 : 0.8} />
+        {lay.regen.map(g => <Regen key={g.von} x={g.x} y={grund - 26} skala={schmal ? 0.8 : 0.85} />)}
         <line x1={0} x2={breite} y1={grund} y2={grund} className="boden" />
         {zeiten.map((t, k) => {
           const cx = lay.x[k];
@@ -54,7 +55,7 @@ export function AbendeSenkrecht({ daten, breite, tooltipText }) {
                     <text x={cx} y={grund - t.spieler * schritt - 4} textAnchor="middle" className="fett">{t.spieler}</text>
                   </g>
                   {ANSTECKUNG.includes(t.datum) && (
-                    <Infektion x={cx} y={grund - (t.spieler + t.gaeste) * schritt - LUECKE - 12} skala={0.5} />
+                    <Infektion x={cx} y={grund - (t.spieler + t.gaeste) * schritt - LUECKE - 12} skala={schmal ? 0.5 : 0.85} />
                   )}
                 </>
               )}
