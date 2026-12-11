@@ -1,0 +1,22 @@
+SG Findorff E-Jugend
+
+Ordner auf dem Server: https://datenrecherche.rndtech.de/widgets/fussball-teilnahme-2026/
+
+Parameter (optional, an die URL hängen):
+  ?title=0   blendet die Überschrift aus (steht dann im CMS)
+
+<iframe
+  src="https://datenrecherche.rndtech.de/widgets/fussball-teilnahme-2026/index.html"
+  id="rnd-fussball-teilnahme-2026"
+  width="100%"
+  scrolling="no"
+  style="border: none; display: block; width: 100%;"
+  title="Anwesenheit beim Fußballtraining der Mannschaften E3 und E4 (Jahrgang 2017), Saison 2026/27"
+></iframe>
+<script>
+window.addEventListener("message", function (e) {
+  if (!e.data || e.data.type !== "rnd-widget-resize" || e.data.id !== "rnd-fussball-teilnahme-2026") return;
+  var iframe = document.getElementById("rnd-fussball-teilnahme-2026");
+  if (iframe && e.data.height) iframe.style.height = e.data.height + "px";
+});
+</script>

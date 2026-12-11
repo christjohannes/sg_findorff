@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, indexifembedded">
+    <!-- ?title=0 blendet die Überschrift aus, die steht dann im CMS (DESIGN_SYSTEM.md §15) -->
+    <script>
+      if (new URLSearchParams(location.search).get('title') === '0') {
+        document.documentElement.classList.add('ohne-titel');
+      }
+    </script>
+    <style>.ohne-titel [data-titel] { display: none; }</style>
+    <!-- Ladehinweis schon vor dem CSS-Bundle formatiert (Skill grafik-bauteile): Werte wie .lade-hinweis in eigene.css -->
+    <style>.lade-hinweis { margin: 0; padding: 16px 0; font: 12px/1.5 "Inter", Arial, sans-serif; color: #597a96; } @media (prefers-color-scheme: dark) { .lade-hinweis { color: #99afc2; } }</style>
+    <title>SG Findorff E-Jugend</title>
+    <link rel="preconnect" href="https://assets.rndtech.de" crossorigin />
+  </head>
+  <body>
+    <div id="root">
+      <p class="lade-hinweis">Daten werden geladen …</p>
+    </div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

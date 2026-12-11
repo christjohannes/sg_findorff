@@ -1,0 +1,25 @@
+Methodik: Fußball-Training, Teilnahme 2026/27
+
+Quelle: Teilnahmelisten E3 und E4 (Jahrgang 2017), Saison 2026/27, zwei Tabellenblätter als CSV:
+- Training 26.3: 18.8. bis 8.10.2026 (data/raw/teilnahme-26-3.csv)
+- Training 26.4: 27.10. bis 22.12.2026 (data/raw/teilnahme-26-4.csv)
+Skript: src/aufbereiten.R (Aufruf von der Projektwurzel: Rscript src/aufbereiten.R), Ergebnis: public/data/daten.json.
+
+So entstehen die Zahlen:
+- Jede Spalte der Listen ist ein Termin, jedes „x“ eine Teilnahme. Beide Listen werden zu einer Saison verbunden. Spieler werden über Vor- und Nachname zusammengeführt, Trainer über den Vornamen.
+- In Liste 26.3 steht bei zwei Spielern am 18.8. ein „v“. Die Gesamt-Zeile der Liste zählt sie als anwesend, deshalb zählen sie hier auch.
+- Die Summen der Spieler je Termin wurden gegen die Gesamt-Zeilen beider Listen geprüft und stimmen überein. Das Skript bricht sonst ab.
+- Als „gespielt“ zählt ein Termin, wenn mindestens eine Person da war. Als „Regen“ zählt er, wenn niemand da war und in der Hinweiszeile „Regen“ steht (17.11. und 19.11.). Am 1.10. steht ebenfalls „Regen“, aber neun Spieler waren da, deshalb gilt der Termin als gespielt. Termine ab 15.12. sind nur geplant und fehlen in den Grafiken.
+- 28 Trainings sind gespielt (18.8. bis 10.12.2026). Der Nenner „von 28“ gilt für alle Spieler, auch für später Dazugekommene (etwa Babou N., ab 24.11.).
+- Herbstferien: Zwischen dem 8.10. und dem 27.10. war laut Auskunft Ferienpause. Die Trainingstage in dieser Zeit (Dienstag und Donnerstag, also 13.10., 15.10., 20.10., 22.10.) bleiben in den Grafiken als freie Plätze stehen. Sie zählen nicht als Training.
+- Namen sind auf Vorname und Initial des Nachnamens gekürzt.
+- Die Trainer stehen in den Listen unter „Gäste“. Jari und Steffen Sabine (nur wenige Einsätze in Liste 26.3) sind auf Wunsch nicht ausgewertet. Die Kinder, die in Liste 26.3 in der Hinweiszeile als Gäste genannt sind (Probetraining), zählen nicht mit und sind nicht aufgeführt, auch nicht in der Gesamt-Zeile der Liste.
+- Orte: Nur Liste 26.4 nennt den Ort. „Halle“ gilt als drinnen, alle anderen Einträge (Kunst, Hockey, Kunst/Halle) und alle Termine ohne Ortsangabe (Liste 26.3) als draußen. „Kunst/Halle“ ist in der Liste nicht aufgelöst.
+- Die Grafik markiert 1.12. und 8.12. mit einem Infektionssymbol: An diesen Tagen durften laut Auskunft einige Kinder wegen Ansteckungsgefahr nicht kommen. Das steht nicht in den Listen.
+
+Korrektur: Am 10.12. waren laut Auskunft zusätzlich Johannes (der Autor, in den Listen auch „Christ“), Jan-Mark und Andreas als Trainer da, das fehlt in Liste 26.4. Es ist im Skript nachgetragen, die Rohdateien bleiben unverändert.
+
+Grenzen:
+- Die Listen haben keine Angabe, ob Fehlen entschuldigt war.
+- Die Spalten „Abstimmung Halle“ und „dfbnet“ werden nicht verwendet.
+- Am 8.10. steht „E2-Turnier“ in der Hinweiszeile. Der Termin zählt als normales Training.

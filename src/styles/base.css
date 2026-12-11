@@ -1,0 +1,1015 @@
+/* =============================================
+   Datenrecherche (RND) – Base CSS
+
+   KANONISCHE QUELLE für alle CSS-Tokens (Farben, Schriften, Größen,
+   Spacing, Radius, Schatten – inkl. Darkmode). Wird in jedes Widget
+   hineinkopiert/inlined (kein Build-Prozess) – diese Datei ist die Referenz.
+
+   Arbeitsteilung:
+   - base.css         = die WERTE (hier ändern, nirgends sonst duplizieren)
+   - DESIGN_SYSTEM.md = das WARUM + die Komponenten-Patterns (verweist hierher)
+
+   Stand: Juni 2026
+   ============================================= */
+
+/* --- Fonts --- */
+@font-face {
+    font-family: 'DIN Next LT Pro';
+    src: url('https://assets.rndtech.de/one/fonts/DINNextLTPro/DINNextLTPro-Bold.ttf') format('truetype');
+    font-weight: bold;
+    font-display: swap;
+  }
+  
+  @font-face {
+    font-family: 'Inter';
+    src: url('https://assets.rndtech.de/one/fonts/Inter/Inter-Regular.woff2') format('woff2'),
+         url('https://assets.rndtech.de/one/fonts/Inter/Inter-Regular.woff') format('woff'),
+         url('https://assets.rndtech.de/one/fonts/Inter/Inter-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-display: swap;
+  }
+
+  /* Inter Bold – echter Schnitt für alles Fette in Inter. Ohne diesen Block fettet der
+     Browser die Regular künstlich nach (verschmiert, falsche Laufweite). */
+  @font-face {
+    font-family: 'Inter';
+    src: url('https://assets.rndtech.de/one/fonts/Inter/Inter-Bold.woff2') format('woff2'),
+         url('https://assets.rndtech.de/one/fonts/Inter/Inter-Bold.woff') format('woff'),
+         url('https://assets.rndtech.de/one/fonts/Inter/Inter-Bold.ttf') format('truetype');
+    font-weight: bold;
+    font-display: swap;
+  }
+  
+  /* Source Serif Pro – nur auf explizite Anforderung einbinden */
+  @font-face {
+    font-family: 'Source Serif Pro';
+    src: url('https://assets.rndtech.de/one/fonts/SourceSerifPro/SourceSerifPro-Regular.woff2') format('woff2'),
+         url('https://assets.rndtech.de/one/fonts/SourceSerifPro/SourceSerifPro-Regular.woff') format('woff'),
+         url('https://assets.rndtech.de/one/fonts/SourceSerifPro/SourceSerifPro-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-display: swap;
+  }
+  
+  
+  /* --- CSS-Variablen --- */
+  :root {
+    /* Grundfarben */
+    --farbe-primär:        #4F80FF;
+    --farbe-primär-hover:  #3A6FEE;
+    --farbe-graublau:      #EFF3F5;
+    --farbe-neutral:       #99AFC2;
+    --farbe-subtext:       #5E7285;
+    --farbe-border:        #D9E2EA;
+    --farbe-text:          #0F151A;
+    --farbe-hintergrund:   #FFFFFF;
+    --farbe-kachel-bg:     #FFFFFF;   /* Kachel-Fläche – im Hellmodus = Grund, im Darkmode abgesetzt */
+
+    /* Datawrapper-Tinte für Titel, Unterzeile und Quellenangabe – bewusst NICHT
+       --farbe-text (#0F151A). Datawrapper setzt diese drei in #2A3845, und unsere
+       Widgets stehen im Artikel direkt daneben. --farbe-text bleibt unangetastet,
+       weil daran Fließtext, Tooltip-Flächen und die Konturen der Karten-Labels hängen. */
+    --farbe-titel:         #2A3845;
+
+    /* Sonderfarbe – nur für Reisereporter */
+    --farbe-reisereporter: #F29B0D;
+
+    /* Status- und Feedback-Farben */
+    --farbe-positiv-bg:   #E8F5E9;
+    --farbe-positiv-fg:   #1B8A3C;
+    --farbe-negativ-bg:   #FDECEA;
+    --farbe-negativ-fg:   #C0392B;
+    --farbe-live:         #E84F1C;
+    --farbe-fertig-fg:    #2E9B5E;
+    --farbe-trend-bg:     rgba(194, 110, 0, 0.12);
+    --farbe-trend-fg:     #a05800;
+    --farbe-info-bg:      #EEF3FF;
+    --farbe-info-fg:      #4F80FF;
+
+    /* Parteifarben */
+    --partei-cdu:         #333333;
+    --partei-spd:         #F44647;
+    --partei-gruene:      #6bb024;
+    --partei-afd:         #5FB1BF;
+    --partei-fdp:         #FFD600;
+    --partei-linke:       #C72767;
+    --partei-bsw:         #312783;
+    --partei-fw:          #F79646;
+    --partei-sonstige:    #C1C1C1;
+
+    /* Schriften */
+    --font-überschrift:   'DIN Next LT Pro', 'Arial Black', sans-serif;
+    --font-text:          'Inter', 'Arial', sans-serif;
+    --font-serif:         'Source Serif Pro', 'Georgia', serif;
+
+    /* Schriftgrößen Online – Überschrift und Unterzeile nach Datawrapper-Vorbild
+       (22px DIN Bold / 17px Inter mit 26px Zeilenhöhe). Feste Werte statt clamp():
+       die Widgets stehen im Artikel neben Datawrapper-Grafiken und sollen mit denen
+       auf einer Linie liegen. Gilt auch mobil – keine Mobilstufe. */
+    --größe-überschrift:      22px;
+    --größe-kennzahl:         clamp(24px, 4vw, 30px);
+    --größe-unterzeile:       17px;
+    --zeilenhöhe-unterzeile:  26px;
+    --größe-label:            13px;
+    --größe-text:             12px;
+    --größe-quelle:           11px;   /* Datawrapper-Wert (war 10px) */
+
+    /* Spacing (4px-Raster) */
+    --space-1:  4px;
+    --space-2:  8px;
+    --space-3:  12px;
+    --space-4:  16px;
+    --space-5:  20px;
+    --space-6:  24px;
+
+    /* Border-Radius-System – Obergrenze 8px, Orientierung Datawrapper.
+       Kanten werden nur gebrochen, nicht gerundet: unsere Widgets stehen im Artikel
+       direkt neben Datawrapper-Grafiken und dürfen daneben kein Fremdkörper sein.
+       Die Abstufung bleibt (kleines Tag flacher als großes Panel). */
+    --radius-s:    2px;    /* Badges, Status-Tags */
+    --radius-m:    4px;    /* Buttons, Inputs, Dropdowns, Tooltips */
+    --radius-l:    6px;    /* Cards, Kacheln */
+    --radius-xl:   8px;    /* Große Panels, Karten-Container */
+    --radius-pill: 9999px; /* unverändert: runde Icon-Buttons, %-Pills */
+
+    /* Layout */
+    --max-breite:   976px;
+    --padding:      0px;
+
+    /* Übergänge */
+    --transition-schnell:  0.15s ease;
+    --transition-mittel:   0.25s ease;
+    --transition-langsam:  0.4s ease;
+
+    /* Schatten */
+    --shadow-dropdown: 0 6px 20px rgba(0, 0, 0, 0.12);
+    --shadow-tooltip:  0 2px 10px rgba(0, 0, 0, 0.18);
+  }
+  
+  
+  /* --- Darkmode ---
+     Grundton ist ein sehr dunkles Blau (#293845), kein Neutralschwarz. Die drei
+     Flächen- und Linien-Töne darüber (graublau, border, kachel) sind auf genau
+     diesen Hintergrund gerechnet: Sie behalten ihren Helligkeitsabstand zu ihm
+     (Fläche 1,26:1 · Linie 1,41:1). Wird --farbe-hintergrund geändert, müssen sie
+     mitwandern – sonst verschwindet die Fläche im Grund oder die Kachel sitzt
+     dunkler als der Untergrund und sinkt optisch ein. */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --farbe-text:         #E8ECF0;
+      --farbe-hintergrund:  #293845;
+      --farbe-kachel-bg:    #303F4E;   /* 1,12:1 über dem Grund – liegt auf, sinkt nicht ein */
+      /* Tiefere Zweitfläche, optional. Bewusst OHNE Hellmodus-Gegenstück: im
+         Hellmodus gibt es keine tiefere Ebene. Darum immer mit Fallback
+         benutzen: var(--farbe-hintergrund-alt, var(--farbe-hintergrund)). */
+      --farbe-hintergrund-alt: #24323E;
+      --farbe-graublau:     #364756;
+      --farbe-neutral:      #859BB1;   /* auf #293845 nachgezogen: 4,19:1 – hält den Wert von #212D37 (4,20:1) */
+      /* Auf #293845 nachgezogen: #8AA0B4 fiel hier auf 4,45:1 und riss damit die
+         4,5:1 aus redaktionsregeln.md §Barrierefreiheit. #90A6BA hält 4,78:1 –
+         der knappste Treffer wäre #8CA1B5 (4,51:1) gewesen, zu wenig Reserve. */
+      --farbe-subtext:      #90A6BA;
+      --farbe-border:       #3D4E5F;
+      --farbe-titel:        #E8ECF0;   /* = --farbe-text dunkel */
+
+      /* Status-Farben im Darkmode aufhellen */
+      --farbe-positiv-bg:   rgba(27, 138, 60, 0.25);
+      --farbe-positiv-fg:   #5CDB6F;
+      --farbe-negativ-bg:   rgba(192, 57, 43, 0.25);
+      --farbe-negativ-fg:   #FF7B6B;
+      --farbe-info-bg:      rgba(79, 128, 255, 0.15);
+      --farbe-trend-bg:     rgba(220, 140, 20, 0.18);
+      --farbe-trend-fg:     #e8a830;
+
+      /* Helle Parteifarben aufhellen */
+      --partei-cdu:         #A0A0A0;
+      --partei-bsw:         #8B7FE0;
+      --partei-fdp:         #D4AC00;
+      --partei-gruene:      #8ECC46;   /* #6bb024 aufgehellt – satt genug für #293845 (6,23:1) */
+
+      --shadow-dropdown:    0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+  }
+  
+  
+  /* --- Ticker-Fassung (?ticker=1) ---
+     Grundfarben des Tickaroo-Livetickers auf rnd.de, per Pipette gemessen am
+     17.11.2026: hell #EFF3F5, dunkel #0F151A. Greift nur, wenn das Widget die
+     Klasse .ticker auf <html> setzt (Schalter: Skill ticker-fassung).
+
+     Die abhängigen Töne halten zum Ticker-Grund denselben Helligkeitsabstand
+     wie oben zu unserem Grund: Linie 1,31:1 hell / 1,41:1 dunkel, Fläche
+     1,12:1 / 1,26:1, Kachel dunkel 1,12:1, Zweitfläche dunkel 1,09:1.
+     Achtung: Der helle Ticker-Grund ist exakt unser --farbe-graublau – darum
+     muss graublau hier neu gesetzt werden, sonst verschwinden Flächen im Grund.
+
+     Zwei bewusste Abweichungen:
+     - --farbe-info-bg hell Weiß statt Blau-Tint: der Tint drückt das
+       Primär-Blau auf dem Ticker-Grund unter 3:1.
+     - --farbe-subtext hell nachgedunkelt: #5E7285 hätte auf #EFF3F5 nur
+       4,46:1, #5A6E81 hält 4,72:1.
+
+     Jeder Token des hellen Blocks steht auch im dunklen: :root.ticker ist
+     spezifischer als :root im Darkmode-Block, ein fehlender Token bliebe im
+     Dunkeln hell. Ändert Tickaroo das Design: neu messen, nur hier ändern. */
+  :root.ticker {
+    --farbe-hintergrund:  #EFF3F5;
+    --farbe-kachel-bg:    #FFFFFF;
+    --farbe-graublau:     #E2E7EB;
+    --farbe-border:       #CFD6DC;
+    --farbe-neutral:      #90A5B8;
+    --farbe-subtext:      #5A6E81;
+    --farbe-info-bg:      #FFFFFF;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root.ticker {
+      --farbe-hintergrund:     #0F151A;
+      --farbe-hintergrund-alt: #05090C;
+      --farbe-kachel-bg:       #192026;
+      --farbe-graublau:        #212A31;
+      --farbe-border:          #29323A;
+      --farbe-neutral:         #859BB1;
+      --farbe-subtext:         #90A6BA;
+      --farbe-info-bg:         rgba(79, 128, 255, 0.15);
+    }
+  }
+  
+  
+  /* --- Reset & Box Model --- */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  
+  /* --- Basis-Layout --- */
+  body {
+    font-family: var(--font-text);
+    font-size: var(--größe-text);
+    color: var(--farbe-text);
+    background-color: var(--farbe-hintergrund);
+    line-height: 1.5;
+    max-width: var(--max-breite);
+    margin: 0 auto;
+    padding: var(--padding);
+  }
+  
+  
+  /* --- Überschriften --- */
+  h1, h2, h3 {
+    font-family: var(--font-überschrift);
+    font-weight: bold;
+    line-height: 1.2;
+    color: var(--farbe-titel);
+  }
+  
+  
+  /* =============================================
+     WIDGET-GRUNDSTRUKTUR
+     ============================================= */
+  /* KEIN horizontales Padding: das Widget läuft bündig zur iFrame-Kante und damit
+     bündig zum Artikeltext – wie ein Datawrapper-Embed. Ein seitlicher Rand würde
+     das Widget gegen die Artikelspalte verschieben. Nur unten Luft zur Quellenzeile. */
+  .widget {
+    max-width: var(--max-breite);
+    margin: 0 auto;
+    padding: 0 0 var(--space-6);
+  }
+
+  .widget-header {
+    margin-bottom: var(--space-4);
+  }
+
+  .widget-titel {
+    font-family: var(--font-überschrift);
+    font-size: var(--größe-überschrift);
+    font-weight: bold;
+    /* Zeilenhöhe explizit: .widget-titel ist oft ein div und erbt sonst die 1.5 vom
+       body – bei 22px sind das 33px, viel luftiger als die Datawrapper-Überschrift.
+       Die h1/h2/h3-Regel oben greift bei einem div nicht. */
+    line-height: 1.2;
+    color: var(--farbe-titel);
+    margin-bottom: var(--space-1);
+  }
+
+  .widget-unterzeile {
+    font-size: var(--größe-unterzeile);
+    line-height: var(--zeilenhöhe-unterzeile);
+    color: var(--farbe-titel);
+    font-family: var(--font-text);
+    font-weight: normal;
+    /* Volle Breite – KEIN ch-basierter max-width-Deckel (z.B. 60ch). Die Unterzeile
+       läuft bündig mit der Überschrift bis zur Container-Breite. */
+  }
+
+  .widget-inhalt {
+    width: 100%;
+  }
+
+  /* Quellenangabe (Pflicht!) – Inter 11px in der Datawrapper-Tinte, nicht im hellen
+     Neutralgrau. Sie ist ein Beleg, kein Kleingedrucktes, und muss lesbar sein. */
+  .widget-footer {
+    margin-top: var(--space-4);
+    font-family: var(--font-text);
+    font-size: var(--größe-quelle);
+    color: var(--farbe-titel);
+  }
+
+  /* Hinweis unter der Grafik (Anmerkung, Fußnote, Methodik) – gleiche Tinte wie die
+     Quellenangabe, wie bei Datawrapper. Gilt nicht für Tooltip- und Lade-Hinweise,
+     die bleiben gedämpft. */
+  .widget-hinweis {
+    margin-top: var(--space-2);
+    font-family: var(--font-text);
+    font-size: var(--größe-quelle);
+    line-height: 1.45;
+    color: var(--farbe-titel);
+  }
+  
+  
+  /* =============================================
+     KACHELN (CARDS)
+     ============================================= */
+  .kachel {
+    background: var(--farbe-hintergrund);
+    border: 1px solid rgba(15, 21, 26, 0.1);
+    border-radius: var(--radius-l);
+    padding: var(--space-3);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+  
+  @media (prefers-color-scheme: dark) {
+    .kachel {
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+  }
+  
+  
+  /* =============================================
+     BUTTONS
+     ============================================= */
+  
+  /* Primär – ausgefüllt */
+  .btn-primär {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: 10px 20px;
+    background: var(--farbe-primär);
+    color: #FFFFFF;
+    border: none;
+    border-radius: var(--radius-m);
+    font-family: var(--font-text);
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background var(--transition-schnell),
+                transform var(--transition-schnell);
+  }
+  .btn-primär:hover   { background: var(--farbe-primär-hover); }
+  .btn-primär:active  { transform: scale(0.97); }
+  .btn-primär:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  .btn-primär:disabled:hover { background: var(--farbe-primär); }
+  
+  /* Sekundär – Rahmen */
+  .btn-sekundär {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: 7px 14px;
+    background: transparent;
+    color: var(--farbe-text);
+    border: 1.5px solid var(--farbe-neutral);
+    border-radius: var(--radius-m);
+    font-family: var(--font-text);
+    font-size: 13px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color var(--transition-schnell),
+                background var(--transition-schnell),
+                color var(--transition-schnell);
+  }
+  .btn-sekundär:hover {
+    border-color: var(--farbe-primär);
+    background: var(--farbe-graublau);
+    color: var(--farbe-primär);
+  }
+  .btn-sekundär:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  
+  /* Rund (Icon-Buttons, z.B. +/– in Rezept-Widget) */
+  .btn-rund {
+    width: 32px;
+    height: 32px;
+    border: 2px solid var(--farbe-primär);
+    background: var(--farbe-hintergrund);
+    color: var(--farbe-primär);
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: bold;
+    font-family: var(--font-text);
+    transition: background var(--transition-schnell),
+                color var(--transition-schnell);
+  }
+  .btn-rund:hover  { background: var(--farbe-primär); color: #fff; }
+  .btn-rund:active { transform: scale(0.95); }
+  .btn-rund:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+  .btn-rund:disabled:hover {
+    background: var(--farbe-hintergrund);
+    color: var(--farbe-primär);
+  }
+  
+  
+  /* =============================================
+     BADGES / STATUS-TAGS
+     ============================================= */
+  /* Badge-Text in Normalschreibung („Live", „Ausgezählt") – keine Versalien.
+     DIN Next setzt die Baseline hoch in den Schriftkasten: line-height 1 plus
+     2px mehr Padding oben zentriert den Text optisch (nicht „vereinfachen"). */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    line-height: 1;
+    padding: 4px 8px 2px;
+    border-radius: var(--radius-s);
+    font-size: 11px;
+    font-weight: bold;
+    font-family: var(--font-überschrift);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  
+  .badge-live     { background: var(--farbe-live); color: #fff; }
+  .badge-fertig   { background: var(--farbe-fertig-fg); color: #fff; }
+  .badge-info     { background: var(--farbe-graublau); color: var(--farbe-text); border: 1px solid rgba(15,21,26,0.1); }
+  
+  /* Pill-Badges für Prozentwerte */
+  .badge-pill {
+    border-radius: var(--radius-pill);
+  }
+  .badge-positiv {
+    background: var(--farbe-positiv-bg);
+    color: var(--farbe-positiv-fg);
+  }
+  .badge-negativ {
+    background: var(--farbe-negativ-bg);
+    color: var(--farbe-negativ-fg);
+  }
+  
+  /* Info-/Hinweis-Badge (amber) */
+  .badge-trend {
+    background: var(--farbe-trend-bg);
+    color: var(--farbe-trend-fg);
+    border: 1px solid rgba(194, 110, 0, 0.25);
+  }
+  @media (prefers-color-scheme: dark) {
+    .badge-trend {
+      border-color: rgba(220, 140, 20, 0.3);
+    }
+    .badge-info {
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+  }
+  
+  
+  /* =============================================
+     TEXT-MARKER (Highlighter hinter Text)
+     ============================================= */
+  /* Farbig hinterlegtes Wort/Gebiet im Highlighter-Stil, z. B. in einer Überschrift.
+     Wie beim .badge gleichen line-height:1 + mehr Padding oben als unten die hoch
+     sitzende DIN-Next-Baseline aus, damit der Text optisch mittig auf der Fläche
+     sitzt (nicht „vereinfachen"). Nur für DIN-Next-Text (--font-überschrift) –
+     bei Inter passt der Versatz nicht. Hintergrund über --marker-bg setzen.
+     Kontrast: Weiß auf hellem Orange unterschreitet WCAG AA – als reiner Marken-/
+     Dekor-Akzent vertretbar; trägt der Marker echte Textinfo, .text-marker-dunkel
+     oder einen kräftigeren Hintergrund nutzen. */
+  .text-marker {
+    --marker-bg: var(--farbe-primär);
+    background: var(--marker-bg);
+    color: #FFFFFF;
+    font-family: var(--font-überschrift);
+    line-height: 1;
+    padding: 0.26em 0.28em 0.14em;
+    border-radius: var(--radius-s);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .text-marker-reisereporter { --marker-bg: var(--farbe-reisereporter); }
+  .text-marker-dunkel        { color: #1A1209; }
+
+
+  /* =============================================
+     CUSTOM DROPDOWN
+     ============================================= */
+  .custom-select {
+    position: relative;
+    user-select: none;
+  }
+  
+  .custom-select-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding: 8px 12px;
+    background: var(--farbe-hintergrund);
+    color: var(--farbe-text);
+    border: 1px solid rgba(15, 21, 26, 0.15);
+    border-radius: var(--radius-m);
+    cursor: pointer;
+    font-family: var(--font-text);
+    font-size: 14px;
+    transition: border-color var(--transition-schnell);
+  }
+  .custom-select-trigger:hover,
+  .custom-select.open .custom-select-trigger {
+    border-color: var(--farbe-primär);
+  }
+  
+  .custom-select-arrow {
+    flex-shrink: 0;
+    color: var(--farbe-neutral);
+    transition: transform 0.2s;
+  }
+  .custom-select.open .custom-select-arrow {
+    transform: rotate(180deg);
+  }
+  
+  .custom-select-options {
+    display: none;
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    background: var(--farbe-hintergrund);
+    border: 1px solid rgba(15, 21, 26, 0.15);
+    border-radius: var(--radius-m);
+    box-shadow: var(--shadow-dropdown);
+    z-index: 100;
+    max-height: 260px;
+    overflow-y: auto;
+  }
+  .custom-select.open .custom-select-options {
+    display: block;
+  }
+  
+  .custom-select-option {
+    padding: 9px 14px;
+    cursor: pointer;
+    font-family: var(--font-text);
+    font-size: 14px;
+    color: var(--farbe-text);
+    transition: background var(--transition-schnell);
+  }
+  .custom-select-option:hover    { background: var(--farbe-graublau); }
+  .custom-select-option.active   { font-weight: bold; }
+  .custom-select-option.disabled {
+    color: var(--farbe-neutral);
+    font-size: 13px;
+    cursor: default;
+  }
+  
+  @media (prefers-color-scheme: dark) {
+    .custom-select-options {
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+    .custom-select-trigger {
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+  }
+  
+  
+  /* =============================================
+     TOOLTIPS
+     ============================================= */
+  .tooltip {
+    position: absolute;
+    background: var(--farbe-text);
+    color: var(--farbe-hintergrund);
+    font-size: 11px;
+    font-family: var(--font-text);
+    line-height: 1.5;
+    padding: 6px 10px;
+    border-radius: var(--radius-m);
+    white-space: nowrap;
+    z-index: 20;
+    pointer-events: none;
+    box-shadow: var(--shadow-tooltip);
+  }
+  /* Pfeil-Varianten */
+  .tooltip-pfeil-unten::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    right: 10px;
+    border: 5px solid transparent;
+    border-top-color: var(--farbe-text);
+  }
+  .tooltip-pfeil-oben::before {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-bottom-color: var(--farbe-text);
+  }
+  /* Pfeil per data-pfeil: Seite und Lage (--pfeil-x / --pfeil-y) setzt tooltipPlatzierer()
+     aus .claude/skills/karte-bauen/tooltip-platzierung.js */
+  .tooltip[data-pfeil]::after {
+    content: '';
+    position: absolute;
+    border: 5px solid transparent;
+  }
+  .tooltip[data-pfeil="unten"]::after  { top: 100%;    left: var(--pfeil-x, 50%); transform: translateX(-50%); border-top-color: var(--farbe-text); }
+  .tooltip[data-pfeil="oben"]::after   { bottom: 100%; left: var(--pfeil-x, 50%); transform: translateX(-50%); border-bottom-color: var(--farbe-text); }
+  .tooltip[data-pfeil="links"]::after  { right: 100%;  top: var(--pfeil-y, 50%);  transform: translateY(-50%); border-right-color: var(--farbe-text); }
+  .tooltip[data-pfeil="rechts"]::after { left: 100%;   top: var(--pfeil-y, 50%);  transform: translateY(-50%); border-left-color: var(--farbe-text); }
+
+
+  /* =============================================
+     KARTEN-TOOLTIP (Ort / Kennzahl)
+     ============================================= */
+  /* Reichhaltige Info-Karte, die beim Hover/Tap über einen Datenpunkt auf einer
+     Karte erscheint: Ortsname, Kennzahl(en), 10-Jahres-Prognose, Verlaufskurve,
+     Trend-Label. Vier Layout-Varianten (--a kompakt … --d daten-dicht), alle aus
+     denselben Tokens – KEINE neuen Variablen nötig. Bewusst getrennt vom schlichten
+     .tooltip oben, der nur ein kurzes Label an Diagrammpunkten zeigt.
+     Linien-/Akzentfarbe steuert --ot-accent (vom JS je Trend gesetzt, Default = Text). */
+  .ort-tooltip {
+    position: relative;
+    background: var(--farbe-hintergrund);
+    color: var(--farbe-text);
+    border: 1px solid rgba(15, 21, 26, 0.10);   /* wie .kachel – nur Border, kein Schatten am Rand */
+    border-radius: var(--radius-m);
+    box-shadow: var(--shadow-tooltip);
+    padding: var(--space-3);
+    font-family: var(--font-text);
+    font-size: 12px;
+    line-height: 1.45;
+    text-align: left;
+  }
+  .ort-tooltip > * { position: relative; z-index: 1; }
+
+  /* Pfeil, zeigt auf den Datenpunkt. Seite (data-pfeil) und Lage (--pfeil-x / --pfeil-y)
+     setzt tooltipPlatzierer() aus .claude/skills/karte-bauen/tooltip-platzierung.js */
+  .ort-tooltip[data-pfeil]::before {
+    content: '';
+    position: absolute;
+    width: 11px;
+    height: 11px;
+    background: var(--farbe-hintergrund);
+    border: 1px solid rgba(15, 21, 26, 0.10);
+    border-right: none;
+    border-bottom: none;
+    z-index: 0;
+  }
+  .ort-tooltip[data-pfeil="unten"]::before  { bottom: -6px; left: var(--pfeil-x, 50%); transform: translateX(-50%) rotate(225deg); }
+  .ort-tooltip[data-pfeil="oben"]::before   { top: -6px;    left: var(--pfeil-x, 50%); transform: translateX(-50%) rotate(45deg); }
+  .ort-tooltip[data-pfeil="links"]::before  { left: -6px;   top: var(--pfeil-y, 50%);  transform: translateY(-50%) rotate(-45deg); }
+  .ort-tooltip[data-pfeil="rechts"]::before { right: -6px;  top: var(--pfeil-y, 50%);  transform: translateY(-50%) rotate(135deg); }
+
+  /* Kopf: Ortsname (+ optionaler Region-Kicker) und Trend-Label */
+  .ot-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+  .ot-name {
+    font-family: var(--font-überschrift);
+    font-weight: bold;
+    font-size: 15px;
+    line-height: 1.2;
+    margin: 0;
+  }
+  .ot-kicker {
+    display: block;
+    font-family: var(--font-text);
+    font-weight: normal;
+    font-size: 10.5px;
+    letter-spacing: 0.02em;
+    color: var(--farbe-neutral);
+    margin-top: 1px;
+  }
+
+  /* Trend-Label (PFLICHT). Vorzeichen steuert die Farbe, nicht der Betrag. */
+  .ot-trend {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--font-überschrift);
+    font-weight: bold;
+    font-size: 10.5px;
+    letter-spacing: 0.02em;
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    white-space: nowrap;
+  }
+  .ot-trend-pfeil { font-size: 9px; line-height: 1; }
+  .ot-trend-pos  { background: var(--farbe-positiv-bg); color: var(--farbe-positiv-fg); }
+  .ot-trend-neg  { background: var(--farbe-negativ-bg); color: var(--farbe-negativ-fg); }
+  .ot-trend-flat { background: var(--farbe-graublau);   color: var(--farbe-subtext);   }
+
+  /* Kennzahlen, Verlaufskurve, Erklärtext, Detail-Link */
+  .ot-pop,
+  .ot-prog {
+    font-family: var(--font-überschrift);
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;   /* Zahlen springen nicht beim Wechsel */
+    line-height: 1;
+  }
+  .ot-key   { font-size: 10.5px; color: var(--farbe-subtext); letter-spacing: 0.01em; }
+  .ot-spark { display: block; overflow: visible; }
+  .ot-blurb {
+    margin: var(--space-3) 0 0;
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--farbe-subtext);
+    text-wrap: pretty;
+  }
+  .ot-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    margin-top: var(--space-3);
+    font-family: var(--font-text);
+    font-size: 11px;
+    color: var(--farbe-primär);
+    text-decoration: none;
+  }
+  .ot-link::after { content: '›'; font-size: 14px; line-height: 1; }
+
+  /* Variante A · Kompakt (224px) – Einwohner als Leitzahl + Mini-Spark */
+  .ort-tooltip--a { width: 224px; }
+  .ot-a-body {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+  }
+  .ot-a-num { display: flex; flex-direction: column; gap: 3px; }
+  .ot-a-num .ot-pop { font-size: 24px; }
+  .ot-a-spark { width: 84px; height: 30px; flex-shrink: 0; }
+  .ot-a-prog {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    margin-top: var(--space-3);
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--farbe-border);
+  }
+  .ot-a-prog .ot-prog { font-size: 14px; color: var(--ot-accent, var(--farbe-text)); }
+
+  /* Variante B · Kennzahl-Hero (244px) – Prognose groß + gestrichelte Projektion */
+  .ort-tooltip--b { width: 244px; }
+  .ot-b-hero { margin-top: var(--space-3); display: flex; flex-direction: column; gap: 2px; }
+  .ot-b-hero .ot-prog { font-size: 30px; color: var(--ot-accent, var(--farbe-text)); }
+  .ot-b-spark { width: 100%; height: 46px; margin-top: var(--space-3); }
+  .ot-b-foot {
+    margin-top: var(--space-2);
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--farbe-border);
+    font-size: 11px;
+    color: var(--farbe-subtext);
+  }
+  .ot-b-foot .ot-pop { font-size: 13px; }
+
+  /* Variante C · Chart-first (248px) – große Verlaufskurve mit Fläche + Achse */
+  .ort-tooltip--c { width: 248px; }
+  .ot-c-chart { margin-top: var(--space-3); }
+  .ot-c-spark { width: 100%; height: 58px; }
+  .ot-c-axis {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 5px;
+    font-size: 9.5px;
+    color: var(--farbe-neutral);
+    font-variant-numeric: tabular-nums;
+  }
+  .ot-c-stats {
+    display: flex;
+    gap: var(--space-4);
+    margin-top: var(--space-3);
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--farbe-border);
+  }
+  .ot-c-stats > div { display: flex; flex-direction: column; gap: 3px; }
+  .ot-c-stats .ot-pop  { font-size: 18px; }
+  .ot-c-stats .ot-prog { font-size: 18px; color: var(--ot-accent, var(--farbe-text)); }
+
+  /* Variante D · Daten-dicht (268px) – zwei Kennzahlen, Projektion, Detail-Link */
+  .ort-tooltip--d { width: 268px; }
+  .ot-d-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+  }
+  .ot-d-cell {
+    background: var(--farbe-graublau);
+    border-radius: var(--radius-s);
+    padding: var(--space-2) var(--space-3);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .ot-d-cell .ot-key  { line-height: 1.2; }
+  .ot-d-cell .ot-pop  { font-size: 19px; }
+  .ot-d-cell .ot-prog { font-size: 19px; color: var(--ot-accent, var(--farbe-text)); }
+  .ot-d-spark { width: 100%; height: 40px; margin-top: var(--space-3); }
+  .ot-d-axis {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 5px;
+    font-size: 9.5px;
+    color: var(--farbe-neutral);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Darkmode: Border + Pfeil heller (analog .kachel) */
+  @media (prefers-color-scheme: dark) {
+    .ort-tooltip,
+    .ort-tooltip[data-pfeil]::before {
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+  }
+
+
+  /* =============================================
+     LADE- UND FEHLERZUSTÄNDE
+     ============================================= */
+  .lade-hinweis {
+    text-align: center;
+    padding: 32px var(--space-4);
+    color: var(--farbe-neutral);
+    font-size: 13px;
+  }
+  
+  .fehler-box {
+    padding: var(--space-4);
+    background: #FEF2F2;
+    border-radius: var(--radius-m);
+    color: #B91C1C;
+    font-size: 13px;
+  }
+  
+  @media (prefers-color-scheme: dark) {
+    .fehler-box {
+      background: #3B1212;
+      color: #FCA5A5;
+    }
+  }
+  
+  
+  /* =============================================
+     TAB-NAVIGATION
+     ============================================= */
+  .tab-nav {
+    display: flex;
+    gap: 0;
+    border-bottom: 2px solid var(--farbe-graublau);
+    overflow-x: auto;
+    margin-bottom: var(--space-4);
+  }
+  
+  .tab-btn {
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    padding: 8px var(--space-4);
+    font-family: var(--font-text);
+    font-size: 13px;
+    color: var(--farbe-neutral);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color var(--transition-schnell),
+                border-color var(--transition-schnell);
+  }
+  .tab-btn:hover  { color: var(--farbe-text); }
+  .tab-btn.active {
+    color: var(--farbe-text);
+    font-weight: bold;
+    border-bottom-color: var(--farbe-primär);
+  }
+  
+  
+  /* =============================================
+     FORTSCHRITTSKREIS (SVG)
+     ============================================= */
+  .progress-circle-wrap {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+  }
+  .progress-circle-wrap svg {
+    width: 48px;
+    height: 48px;
+    transform: rotate(-90deg);
+  }
+  .progress-circle-track {
+    fill: none;
+    stroke: var(--farbe-graublau);
+    stroke-width: 3.5;
+  }
+  .progress-circle-fill {
+    fill: none;
+    stroke: var(--farbe-primär);
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    transition: stroke-dasharray var(--transition-langsam);
+  }
+  .progress-circle-pct {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: bold;
+    color: var(--farbe-text);
+    line-height: 1;
+  }
+  
+  
+  /* =============================================
+     WAHLBETEILIGUNG / INFO-LEISTE
+     ============================================= */
+  .info-leiste {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+    padding: 10px var(--space-3);
+    background: var(--farbe-graublau);
+    border-radius: var(--radius-m);   /* Fläche, kein Tag – radius-s (2px) wäre komplett kantig */
+    margin-bottom: var(--space-4);
+  }
+  
+  .info-leiste-item {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  
+  .info-leiste-label {
+    font-size: 10px;
+    color: var(--farbe-neutral);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  
+  .info-leiste-wert {
+    font-family: var(--font-überschrift);
+    font-size: 17px;
+    font-weight: bold;
+  }
+  
+  
+  /* =============================================
+     RESPONSIVE
+     ============================================= */
+  @media (max-width: 767px) {
+    /* Kein body-padding: Widgets laufen auch mobil bündig zur Kante. Braucht ein
+       Projekt doch einen Rand, ist --padding die einzige Stellschraube. */
+
+    /* Überschrift und Unterzeile bleiben mobil bei 22px / 17px – wie bei Datawrapper.
+       Keine Mobilstufe für .widget-titel und .widget-unterzeile. */
+
+    .btn-primär {
+      padding: 9px 16px;
+      font-size: 13px;
+    }
+  }
+  
+  @media (max-width: 400px) {
+    .tab-btn {
+      padding: 8px var(--space-3);
+      font-size: 12px;
+    }
+  }

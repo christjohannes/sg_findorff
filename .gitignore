@@ -1,0 +1,8 @@
+node_modules/
+# Build-Ausgabe: wird auf GitHub gebaut. Nur embedding.txt bleibt im Repo
+output/assets/
+output/data/
+output/index.html
+# Rohdaten mit vollen Namen von Kindern, nicht veröffentlichen
+data/raw/
+.env
