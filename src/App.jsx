@@ -58,7 +58,7 @@ export default function App() {
         width > 0 && <Grafik key={ansicht} daten={daten} breite={width} />
       )}
       <p className="widget-footer">
-        Grafik: {TEXTE.grafik}/RND · Hinweis: {TEXTE.hinweis} · Quelle: {TEXTE.quelle}
+        Grafik: {TEXTE.grafik} · Hinweis: {TEXTE.hinweis} · Quelle: {TEXTE.quelle}
       </p>
     </div>
   );

@@ -14,7 +14,7 @@ export const ANSTECKUNG = ['2026-12-01', '2026-12-08'];
 // Ferien ohne Training (ISO-Datum, von und bis einschließlich)
 export const FERIEN = [{ name: 'Herbstferien', von: '2026-10-09', bis: '2026-10-26' }];
 
-// n = Zahl der gespielten Trainings, von/bis = erster und letzter Termin (z. B. „18.8.“, „10.12.2026“)
+// n = Zahl der gespielten Trainings, von/bis = erster und letzter Termin (z. B. „18.8.“, „15.12.2026“)
 export const ANSICHTEN = [
   {
     id: 'ball',

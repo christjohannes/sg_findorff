@@ -56,7 +56,7 @@ liste <- function(datei, kopf, spalten, spieler, notiz, trainer, ort = NA) {
 }
 
 a <- liste("data/raw/teilnahme-26-3.csv", kopf = 2, spalten = 4:19, spieler = 3:35, notiz = 37, trainer = 38:47)
-b <- liste("data/raw/teilnahme-26-4.csv", kopf = 3, spalten = 4:22, spieler = 4:36, notiz = 38, trainer = 39:48, ort = 2)
+b <- liste("data/raw/teilnahme-26-4.csv", kopf = 3, spalten = 4:21, spieler = 4:36, notiz = 38, trainer = 39:48, ort = 2)
 
 # Plausibilität: Summen der Spieler gegen die Gesamt-Zeilen der Listen
 stopifnot(identical(as.integer(colSums(do.call(rbind, a$personen$m[!a$personen$gast]))), as.integer(replace(a$gesamt_spieler, a$gesamt_spieler == "", "0"))))
@@ -76,14 +76,7 @@ alle <- bind_rows(
 # Auf Wunsch aus der Auswertung genommen: Jari und Steffen Sabine (Trainer, je nur wenige Einsätze)
 alle <- alle |> filter(!(gast & vor %in% c("Jari", "Steffen Sabine")))
 
-# Korrektur laut Auskunft vom 11.12.2026: Am 10.12. waren Johannes, Jan-Mark und Andreas
-# als Trainer da, in der Liste fehlt das (Rohdateien bleiben unverändert).
 termine <- bind_rows(a$termine, b$termine)
-t_1012 <- na + which(b$termine$datum == as.Date("2026-12-10"))
-for (nm in c("Johannes", "Jan-Mark", "Andreas")) {
-  i <- which(alle$gast & alle$vor == nm)
-  alle$m[[i]][t_1012] <- 1L
-}
 alle$anzahl <- sapply(alle$m, sum)
 
 je_termin <- Reduce(`+`, alle$m)
