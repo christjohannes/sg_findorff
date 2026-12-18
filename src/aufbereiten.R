@@ -77,8 +77,8 @@ alle <- bind_rows(
 alle <- alle |> filter(!(gast & vor %in% c("Jari", "Steffen Sabine")))
 
 termine <- bind_rows(a$termine, b$termine)
-# Stand der Liste: spätere Termine mit "x" sind Zusagen, kein Training (22.12. steht schon mit Kreuzen drin)
-STAND <- as.Date("2026-12-17")
+# Stand der Liste: spätere Termine mit "x" wären Zusagen, kein Training. Beim nächsten Update nachziehen.
+STAND <- as.Date("2026-12-22")
 alle$anzahl <- sapply(alle$m, sum)
 
 je_termin <- Reduce(`+`, alle$m)
