@@ -77,13 +77,15 @@ alle <- bind_rows(
 alle <- alle |> filter(!(gast & vor %in% c("Jari", "Steffen Sabine")))
 
 termine <- bind_rows(a$termine, b$termine)
+# Stand der Liste: spätere Termine mit "x" sind Zusagen, kein Training (22.12. steht schon mit Kreuzen drin)
+STAND <- as.Date("2026-12-17")
 alle$anzahl <- sapply(alle$m, sum)
 
 je_termin <- Reduce(`+`, alle$m)
 termine <- termine |>
   mutate(
     id = row_number(),
-    status = case_when(je_termin > 0 ~ "gespielt", str_detect(notiz, "Regen") ~ "Regen", TRUE ~ "geplant"),
+    status = case_when(je_termin > 0 & datum <= STAND ~ "gespielt", str_detect(notiz, "Regen") ~ "Regen", TRUE ~ "geplant"),
     hinweis = case_when(str_detect(notiz, "Turnier") ~ str_extract(notiz, "\\S*Turnier\\S*"),
                         status == "gespielt" & str_detect(notiz, "Regen") ~ "Regen", TRUE ~ ""),
     art = case_when(str_starts(ort, "Halle") ~ "Halle", ort == "" ~ "unbekannt", TRUE ~ ort),
