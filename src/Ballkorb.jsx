@@ -55,7 +55,7 @@ export function Ballkorb({ daten, breite }) {
               onMouseLeave={() => { setAktiv(null); weg(); }}>
               <rect x={0} y={z.y} width={breite} height={ZEILE} className="reihe-flaeche" />
               <g className="achse">
-                <text x={0} y={cy} dy="0.32em">{s.name}</text>
+                <text x={0} y={cy} dy="0.32em" opacity={s.gast ? 0.4 : undefined}>{s.name}</text>
                 <text x={lay.ende + 6} y={cy} dy="0.32em" className="fett" opacity={s.gast ? 0.4 : undefined}>{s.anzahl}</text>
               </g>
               {zeiten.map((t, k) => {
